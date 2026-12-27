@@ -1,0 +1,7 @@
+# Opens a pull request when a newer version of an action in the deploy workflow is released.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

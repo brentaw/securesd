@@ -40,7 +40,9 @@ const tiers = [
   {t:"Embedded", h:"30 to 40 hours a month", w:100, p:"Heavy lift for an active audit, fundraise, acquisition or IPO prep, or an interim leadership seat. Includes hands-on build work and a handoff plan to a full-time hire."}
 ];
 document.getElementById("tiers").innerHTML = tiers.map(x =>
-  `<div class="tier"><h3>${x.t}</h3><div class="hrs">${x.h}</div><div class="bar"><i style="width:${x.w}%"></i></div><p>${x.p}</p></div>`).join("");
+  `<div class="tier"><h3>${x.t}</h3><div class="hrs">${x.h}</div><div class="bar"><i data-w="${x.w}"></i></div><p>${x.p}</p></div>`).join("");
+
+document.querySelectorAll(".bar i").forEach(i => { i.style.width = i.dataset.w + "%"; });
 
 const steps = [
   {b:"Intro call", s:"A short conversation about where you are and what's coming up."},
